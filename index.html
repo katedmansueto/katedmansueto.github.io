@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kate Mansueto Portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio for a senior Java software engineer. Visitors read an about section, skills, a career timeline, work history, selected projects and contact links. Sky-blue header band with a horizontal timeline of fifteen years of roles, white body with clean grids. Also known as a developer portfolio, personal website or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a professional calling card for recruiters and hiring managers
+   IDEA a data-pipeline run sheet: fifteen years flowing left to right like records through processors
+   PICTURE a true-scale career band 2011 to 2026, one lane per company, segments per role
+   COLOUR sky #4fb3e8 field, white, ink #10223a, orange #ff7a1a for what matters; night #0b1726
+   TYPE Outfit 600 display + Inter text
+   LAYOUT laptop: nav, then sky band with name and timeline across full width; sections below in two columns. phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--sky:light-dark(#4fb3e8,#123a5c);--skyink:light-dark(#0b1d33,#eaf5fd);--soft:light-dark(#eef7fd,#10213a);--line:light-dark(#d5e3ee,#24405e);--mute:light-dark(#4a5d73,#a7b9cc);--or:#ff7a1a;--lane:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--skyink);border-bottom:1px solid color-mix(in srgb,var(--skyink) 15%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:12px max(5vw,16px)}
+nav b{font-family:Outfit,sans-serif;font-weight:700;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 2px}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--sky);color:var(--skyink);padding-top:clamp(28px,5vw,72px)}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:700}
+.role{font-family:Outfit,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:500;margin:10px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{font-size:17px;max-width:62ch;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:16px;margin-top:28px}
+.facts div{border-top:3px solid var(--skyink);padding-top:8px}
+.facts strong{display:block;font-family:Outfit,sans-serif;font-size:clamp(30px,3.6vw,42px);font-weight:600;line-height:1}
+.facts span{font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--skyink)}
+.btn.main{background:var(--or);border-color:var(--or);color:#1a0d00}
+.btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.tl{margin-top:clamp(32px,5vw,56px);padding-bottom:8px}
+.tl h2{font-size:20px;font-weight:600;margin-bottom:14px}
+.axis,.lane{position:relative;display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center}
+.lane{margin-bottom:8px}
+.lane>span{font-size:14px;font-weight:600;line-height:1.25}
+.track{position:relative;height:40px;background:var(--lane);border-radius:4px}
+.seg{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--skyink);color:var(--sky);font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.now{background:var(--or);color:#1a0d00}
+.seg.t2{background:color-mix(in srgb,var(--skyink) 75%,var(--sky))}
+.seg.t3{background:color-mix(in srgb,var(--skyink) 55%,var(--sky))}
+.ticks{position:relative;height:22px;font-size:13px}
+.ticks i{position:absolute;top:0;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.ticks i::before{content:"";position:absolute;left:50%;top:-6px;height:5px;border-left:1px solid currentColor}
+section h2{font-size:clamp(32px,4vw,46px);font-weight:600;margin-bottom:22px}
+.alt{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
+.about p{margin:0 0 14px;max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:4px 10px;font-size:14px;font-weight:500}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+.sk h3{font-size:18px;font-weight:600;margin:0 0 10px}
+.job{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:3px solid var(--ink)}
+.when{font-weight:600;white-space:nowrap}
+.where{color:var(--mute);font-size:15px}
+.job h3{font-size:22px;font-weight:600;margin-bottom:6px}
+.job h4{font:600 16px/1.3 Inter,sans-serif;margin:16px 0 4px}
+.job ul{margin:6px 0 0;padding-left:1.1em}
+.job li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:21px;font-weight:600}
+.card p{margin:0}
+.card .ctx{font-size:14px;color:var(--mute);font-weight:500}
+.card .chips{margin-top:auto;padding-top:6px}
+.card .chips span{font-size:13px;padding:2px 8px;background:var(--soft)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 40px}
+.edu h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.edu p{margin:0}
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{color:var(--bg)}
+.contact .lede{margin-bottom:24px}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.cl div{border-top:3px solid var(--or);padding-top:10px}
+.cl small{display:block;font-size:14px;opacity:.8}
+.cl a,.cl b{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.copy{margin-top:8px;min-height:44px;padding:0 16px;border-radius:6px;border:2px solid currentColor;background:transparent;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}
+footer{background:var(--ink);color:var(--bg);font-size:14px;opacity:.95;padding:18px max(5vw,16px) 28px;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.axis,.lane{grid-template-columns:minmax(0,1fr);gap:4px}.axis>span{display:none}.ticks i:nth-child(even){display:none}nav a.opt{display:none}.seg{font-size:12px;padding:0 5px}}
+@media(prefers-reduced-motion:no-preference){.seg{animation:grow .9s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Kate D. Mansueto</b><a href="#about" class="opt">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Kate D. Mansueto</h1>
+      <p class="role">Senior Java Software Engineer</p>
+    </div>
+    <div>
+      <p class="lede">I build and modernize enterprise Java systems: Spring Boot backends, REST APIs, data pipelines in Apache NiFi, and SaaS products that replace legacy platforms. Based in Cebu, Philippines.</p>
+      <div class="cta"><a class="btn main" href="#contact">Get in touch</a><a class="btn" href="#experience">See experience</a></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div><strong>15 yrs</strong><span>building software, since 2011</span></div>
+    <div><strong>160+</strong><span>countries of trade data processed</span></div>
+    <div><strong>20+</strong><span>people led as General Manager</span></div>
+    <div><strong>Java 21</strong><span>back to Java 7 in production</span></div>
+  </div>
+
+  <div class="tl" aria-label="Career timeline 2011 to 2026">
+    <h2>Career at a glance</h2>
+    <div id="lanes"></div>
+    <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
+  </div>
+</div></header>
+
+<section class="band" id="about"><div class="wrap two about">
+  <div><h2>About</h2>
+    <p>I'm a Java engineer with 15 years of hands-on development, from desktop ERP and billing systems to cloud SaaS and high-volume data processing. Most recently at PST.AG, I wrote custom Apache NiFi processors that ingest, validate and reclassify international trade data for more than 160 countries.</p>
+    <p>Before that I spent eleven years at Vade S-Solutions, growing from pioneer developer to Team Lead to General Manager. I led the move of our HRIS customers from a legacy product to a new cloud SaaS platform, while still writing code every week.</p>
+  </div>
+  <div><h2>How I work</h2>
+    <p>I like owning a feature end to end: understanding the business need, designing the data model, writing tested code with JUnit and Mockito, and seeing it through code review and delivery. I've worked in Agile/Scrum teams with distributed international teams and Japanese clients, and I'm comfortable reviewing code and mentoring junior developers.</p>
+    <p>I'm looking for a senior Java backend role where I can bring both engineering depth and the delivery experience of having run a software company.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="sk" id="skillgrid"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div id="jobs"></div>
+</div></section>
+
+<section class="band alt" id="projects"><div class="wrap">
+  <h2>Selected projects</h2>
+  <div class="pj" id="pj"></div>
+</div></section>
+
+<section class="band" id="education"><div class="wrap edu">
+  <div><h3>BS Information Technology</h3><p>Cebu Institute of Technology – University, 2011</p><p class="note">DOST Scholar</p></div>
+  <div><h3>AWS data engineering training</h3><p>Hands-on internal project training at Advanced World Solutions: AWS Glue jobs and crawlers over Amazon S3, Lambda for event-driven steps, Redshift and Athena for loading and querying.</p></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p class="lede">Open to senior Java and backend engineering roles. Email is the fastest way to reach me; I'm on Philippine time (UTC+8).</p>
+  <div class="cl">
+    <div><small>Email</small><b id="em">katedmansueto@gmail.com</b><br><button class="copy" id="cp" type="button">Copy email</button></div>
+    <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/kate-m-478537252" rel="noopener">linkedin.com/in/kate-m-478537252</a></div>
+    <div><small>Location</small><b>Cebu, Philippines</b></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Kate D. Mansueto · Senior Java Software Engineer</div></footer>
+
+<script>
+{
+const Y0=2011,Y1=2027,pct=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2);
+const lanes=[
+ ["N-pax Cebu",[[2011.42,2011.83,"Dev",""]]],
+ ["Vade S-Solutions",[[2012.08,2016,"Software Developer","t3"],[2016,2018,"Team Lead","t2"],[2018,2023.08,"General Manager",""]]],
+ ["Advanced World Solutions",[[2023.08,2024.58,"Sr. Assoc. R&D","t2"]]],
+ ["PST.AG",[[2024.58,2026.92,"Java Engineer","now"]]]
+];
+document.getElementById('lanes').innerHTML=lanes.map(([n,s])=>`<div class="lane"><span>${n}</span><div class="track">${s.map(([a,b,l,c],i)=>`<div class="seg ${c}" title="${l}" style="left:${pct(a)}%;width:${(pct(b)-pct(a)).toFixed(2)}%;animation-delay:${(a-Y0)*0.05}s">${b-a>1.2?l:''}</div>`).join('')}</div></div>`).join('');
+document.getElementById('ticks').innerHTML=[2011,2013,2015,2017,2019,2021,2023,2025,2027].map(y=>`<i style="left:${pct(y)}%">${y}</i>`).join('');
+
+const skills=[
+ ["Languages",["Java 7 / 8 / 17 / 21","Python","JavaScript","TypeScript"]],
+ ["Backend",["Spring Boot","Hibernate / JPA","REST APIs","Java EE","Swagger"]],
+ ["Data integration",["Apache NiFi","Custom NiFi processors","NAR bundles","FlowFile lifecycle","XML / XSD","CSV / JSON"]],
+ ["Databases",["PostgreSQL","MySQL","IBM DB2","Oracle"]],
+ ["Frontend",["Vaadin","React","Thymeleaf","HTML5","CSS3","Java Swing"]],
+ ["Build, test & delivery",["Maven","JUnit","Mockito","Git","Jenkins","CI/CD","Docker","Linux / Ubuntu","Postman","Agile / Scrum"]]
+];
+document.getElementById('skillgrid').innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const jobs=[
+ {t:"Software Engineer (Java)",c:"PST.AG",d:"Aug 2024 – Nov 2026",g:[["",[
+  "Built and maintained Java backend applications and REST APIs.",
+  "Engineered custom Apache NiFi processors in Java, packaged as NAR bundles, to ingest, parse and normalize high-volume international trade data (CSV/JSON).",
+  "Designed stream-based FlowFile processing with AbstractProcessor and ProcessSession to validate schemas, enrich trade attributes and route malformed records to error queues without JVM memory spikes.",
+  "Worked on ingestion and reclassification of trade data across more than 160 countries.",
+  "Collaborated with a distributed international team on code reviews, Git standards and technical documentation."]]]},
+ {t:"Senior Associate R&D Engineer",c:"Advanced World Solutions Corp.",d:"Feb 2023 – Jul 2024",g:[
+  ["Retail POS for Pan Pacific International Holdings",["Developed Spring Boot and REST API backend features for an enterprise retail point-of-sale platform, from implementation and database work through testing and delivery.","Took part in code reviews and worked with junior developers and Japanese client stakeholders."]],
+  ["IBM Medical CIS",["Java Lead for maintenance and enhancement of a healthcare information system.","Investigated defects and shipped fixes in Java EE and IBM DB2; reviewed teammates' changes and coordinated merges with Japanese clients."]]]},
+ {t:"General Manager",c:"Vade S-Solutions Company",d:"Jan 2018 – Jan 2023",g:[["",[
+  "Ran company operations and software delivery for a team of 20+ across Manila and Cebu, while staying hands-on in development and technical design.",
+  "Led the cloud HRIS SaaS platform and the migration of existing customers off the legacy product.",
+  "Owned projects from requirements through implementation and client delivery."]]]},
+ {t:"Team Lead",c:"Vade S-Solutions Company",d:"Jan 2016 – Dec 2017",g:[["",[
+  "Led the development team: task assignment, priorities and code reviews.",
+  "Turned client requirements into software, leading customization of logistics and accounting systems."]]]},
+ {t:"Software Developer",c:"Vade S-Solutions Company",d:"Feb 2012 – Dec 2015",g:[["",[
+  "Pioneer developer who helped set up the company's development practice and product line.",
+  "Designed and built ERP, HRIS, billing and lending applications in Java SE, JPA, MySQL and JasperReports, including Java Swing desktop apps.",
+  "Promoted to Team Lead for technical ownership and delivery."]]]},
+ {t:"Software Developer",c:"N-pax Cebu Corporation",d:"Jun 2011 – Oct 2011",g:[["",["Started my career building software for projects assigned by Manila clients."]]]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div><div class="when">${j.d}</div><div class="where">${j.c}</div></div><div><h3>${j.t}</h3>${j.g.map(([h,l])=>`${h?`<h4>${h}</h4>`:''}<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div></article>`).join('');
+
+const pj=[
+ ["Trade data pipeline processors","PST.AG · 2024–2026","Custom Apache NiFi processors that stream, validate and enrich international trade records from 160+ countries, sending bad records to error queues instead of failing the flow.",["Java","Apache NiFi","NAR","CSV / JSON"]],
+ ["HRIS SaaS platform","Vade S-Solutions · Legacy modernization","Cloud HR platform that replaced the company's legacy HRIS. Centralized personnel records and HR workflows, and synced schedules, leave and HR events with Google Calendar.",["Java","Spring Boot","Vaadin","MySQL","Google Calendar API"]],
+ ["Retail point-of-sale backend","Pan Pacific International Holdings","Backend features for an enterprise retail POS platform, built with a team working alongside Japanese client stakeholders.",["Spring Boot","REST","SQL"]],
+ ["Healthcare information system","IBM Medical CIS","Java Lead on maintenance and enhancements: defect investigation, fixes and code review for a healthcare information system.",["Java EE","IBM DB2"]],
+ ["OREO regional campaign microsite","Mondelēz International · 2021","Full-stack work on a multilingual microsite for localized voucher redemption in Thailand, Indonesia and Vietnam.",["Java","Spring Boot","Multilingual CMS"]],
+ ["Esports web platforms","Vade S-Solutions","Team registration platform for the SEA Icon Series Philippines, plus CMS and backend APIs for a mobile esports statistics site that captured stats with Tesseract OCR.",["Spring Boot","Thymeleaf","MySQL","Python OCR"]]
+];
+document.getElementById('pj').innerHTML=pj.map(([h,c,p,t])=>`<article class="card"><h3>${h}</h3><div class="ctx">${c}</div><p>${p}</p><div class="chips">${t.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('em').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select and copy above'}setTimeout(()=>cp.textContent='Copy email',2200)});
+}
+</script>
+</body>
+</html>
