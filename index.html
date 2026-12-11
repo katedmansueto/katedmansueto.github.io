@@ -3,238 +3,273 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kate Mansueto Portfolio</title>
-<meta name="claude:search" content="A one-page personal portfolio for a senior Java software engineer. Visitors read an about section, skills, a career timeline, work history, selected projects and contact links. Sky-blue header band with a horizontal timeline of fifteen years of roles, white body with clean grids. Also known as a developer portfolio, personal website or online CV.">
+<title>Kate D. Mansueto · Java Team Lead</title>
+<meta name="description" content="Kate D. Mansueto, Java Team Lead and full stack engineer in Cebu, Philippines. Fifteen years building trade data, retail, healthcare, HR and finance systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work, a professional calling card for recruiters and hiring managers
-   IDEA a data-pipeline run sheet: fifteen years flowing left to right like records through processors
-   PICTURE a true-scale career band 2011 to 2026, one lane per company, segments per role
-   COLOUR sky #4fb3e8 field, white, ink #10223a, orange #ff7a1a for what matters; night #0b1726
-   TYPE Outfit 600 display + Inter text
-   LAYOUT laptop: nav, then sky band with name and timeline across full width; sections below in two columns. phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--sky:light-dark(#4fb3e8,#123a5c);--skyink:light-dark(#0b1d33,#eaf5fd);--soft:light-dark(#eef7fd,#10213a);--line:light-dark(#d5e3ee,#24405e);--mute:light-dark(#4a5d73,#a7b9cc);--or:#ff7a1a;--lane:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Corporate, calm, editorial: deep navy, sea teal, a thin sand-gold accent.
+   Serif display headlines, letterspaced uppercase eyebrows, double-rule tile labels. */
+:root{--navy:#0d2340;--navy2:#163457;--teal:#1d7f8c;--sea:#4fb7bd;--sand:#c7a76a;--ink:#14243a;--mute:#56657a;--line:#d8dee6;--paper:#ffffff;--soft:#f4f6f8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:var(--navy);margin:0;line-height:1.12;letter-spacing:-.01em}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-nav{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--skyink);border-bottom:1px solid color-mix(in srgb,var(--skyink) 15%,transparent)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:12px max(5vw,16px)}
-nav b{font-family:Outfit,sans-serif;font-weight:700;font-size:18px;margin-right:auto}
-nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 2px}
-nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.hero{background:var(--sky);color:var(--skyink);padding-top:clamp(28px,5vw,72px)}
-.hero h1{font-size:clamp(44px,7vw,84px);font-weight:700}
-.role{font-family:Outfit,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:500;margin:10px 0 0}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.lede{font-size:17px;max-width:62ch;margin:0}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:16px;margin-top:28px}
-.facts div{border-top:3px solid var(--skyink);padding-top:8px}
-.facts strong{display:block;font-family:Outfit,sans-serif;font-size:clamp(30px,3.6vw,42px);font-weight:600;line-height:1}
-.facts span{font-size:14px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--skyink)}
-.btn.main{background:var(--or);border-color:var(--or);color:#1a0d00}
-.btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
-.tl{margin-top:clamp(32px,5vw,56px);padding-bottom:8px}
-.tl h2{font-size:20px;font-weight:600;margin-bottom:14px}
-.axis,.lane{position:relative;display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center}
-.lane{margin-bottom:8px}
-.lane>span{font-size:14px;font-weight:600;line-height:1.25}
-.track{position:relative;height:40px;background:var(--lane);border-radius:4px}
-.seg{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--skyink);color:var(--sky);font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seg.now{background:var(--or);color:#1a0d00}
-.seg.t2{background:color-mix(in srgb,var(--skyink) 75%,var(--sky))}
-.seg.t3{background:color-mix(in srgb,var(--skyink) 55%,var(--sky))}
-.ticks{position:relative;height:22px;font-size:13px}
-.ticks i{position:absolute;top:0;font-style:normal;transform:translateX(-50%);white-space:nowrap}
-.ticks i::before{content:"";position:absolute;left:50%;top:-6px;height:5px;border-left:1px solid currentColor}
-section h2{font-size:clamp(32px,4vw,46px);font-weight:600;margin-bottom:22px}
-.alt{background:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
-.about p{margin:0 0 14px;max-width:68ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:4px 10px;font-size:14px;font-weight:500}
-.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
-.sk h3{font-size:18px;font-weight:600;margin:0 0 10px}
-.job{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
-.job:first-of-type{border-top:3px solid var(--ink)}
-.when{font-weight:600;white-space:nowrap}
-.where{color:var(--mute);font-size:15px}
-.job h3{font-size:22px;font-weight:600;margin-bottom:6px}
-.job h4{font:600 16px/1.3 Inter,sans-serif;margin:16px 0 4px}
-.job ul{margin:6px 0 0;padding-left:1.1em}
-.job li{margin-bottom:6px}
-.note{font-size:14px;color:var(--mute);margin-top:8px}
-.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:21px;font-weight:600}
-.card p{margin:0}
-.card .ctx{font-size:14px;color:var(--mute);font-weight:500}
-.card .chips{margin-top:auto;padding-top:6px}
-.card .chips span{font-size:13px;padding:2px 8px;background:var(--soft)}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 40px}
-.edu h3{font-size:20px;font-weight:600;margin-bottom:6px}
-.edu p{margin:0}
-.contact{background:var(--ink);color:var(--bg)}
-.contact h2{color:var(--bg)}
-.contact .lede{margin-bottom:24px}
-.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.cl div{border-top:3px solid var(--or);padding-top:10px}
-.cl small{display:block;font-size:14px;opacity:.8}
-.cl a,.cl b{font-size:18px;font-weight:600;overflow-wrap:anywhere}
-.copy{margin-top:8px;min-height:44px;padding:0 16px;border-radius:6px;border:2px solid currentColor;background:transparent;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}
-footer{background:var(--ink);color:var(--bg);font-size:14px;opacity:.95;padding:18px max(5vw,16px) 28px;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
-@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.axis,.lane{grid-template-columns:minmax(0,1fr);gap:4px}.axis>span{display:none}.ticks i:nth-child(even){display:none}nav a.opt{display:none}.seg{font-size:12px;padding:0 5px}}
-@media(prefers-reduced-motion:no-preference){.seg{animation:grow .9s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+section{padding:clamp(64px,9vw,120px) 0}
+section h2{font-size:clamp(36px,5vw,60px)}
+.lead{font-size:19px;color:var(--mute);max-width:62ch;margin:22px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border:1px solid currentColor;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,var(--navy),var(--navy2) 60%,#1a5d72);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding-top:16px;padding-bottom:16px}
+.mark{font-family:"Playfair Display",serif;font-size:22px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--sand);padding-bottom:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+nav a{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:6px 0;opacity:.9}
+nav a:hover{opacity:1;box-shadow:0 1px 0 var(--sand)}
+
+/* hero */
+.hero{position:relative;color:#fff;background:radial-gradient(120% 90% at 80% 10%,#3ea9b0 0%,#1d7f8c 30%,#123a5e 65%,var(--navy) 100%);overflow:hidden;padding:clamp(90px,13vw,170px) 0 clamp(80px,10vw,130px)}
+.hero svg.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+.hero .wrap{position:relative}
+.hero .eyebrow{color:#cfe9ea}
+.hero h1{color:#fff;font-size:clamp(46px,7.4vw,92px);max-width:13ch}
+.hero .sub{font-family:"Playfair Display",serif;font-size:clamp(24px,3.2vw,38px);color:#cfe3ea;margin:18px 0 0;max-width:24ch;line-height:1.2}
+.hero .rule{width:56px;height:1px;background:var(--sand);margin:34px 0}
+.hero p.intro{max-width:54ch;font-size:18px;color:#e6f1f4;margin:0}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero .btn{color:#fff}
+.hero .btn:hover{background:#fff;color:var(--navy);border-color:#fff}
+
+/* figures */
+.figs{background:var(--navy);color:#fff;padding:0}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.figs div.f{padding:34px 22px;border-left:1px solid rgba(255,255,255,.12)}
+.figs div.f:first-child{border-left:0}
+.figs strong{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(38px,4vw,50px);line-height:1;color:#fff}
+.figs span{display:block;margin-top:10px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#a9c4d6}
+
+/* story */
+.story .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px 80px;margin-top:50px}
+.story p{margin:0 0 18px}
+.story blockquote{margin:28px 0 0;padding:6px 0 6px 26px;border-left:1px solid var(--sand);font-family:"Playfair Display",serif;font-size:24px;line-height:1.35;color:var(--navy)}
+.miles{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.miles li{position:relative;padding:0 0 26px 30px}
+.miles li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid var(--teal)}
+.miles li:last-child{padding-bottom:0}
+.miles b{display:block;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--teal)}
+.miles h3{font-size:22px;margin:4px 0 4px}
+.miles p{margin:0;color:var(--mute);font-size:16px}
+
+/* domains */
+.domains{background:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:34px 30px;margin-top:56px}
+.tile{display:flex;flex-direction:column}
+.art{aspect-ratio:16/10;position:relative;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.tile h3{font-family:Lato,sans-serif;font-size:14px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-align:center;color:var(--navy);padding:16px 8px 12px;border-bottom:3px double var(--navy);line-height:1.4}
+.tile p{margin:14px 0 0;font-size:16px;color:var(--mute);text-align:center}
+
+/* clients */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.c{padding:30px 30px 34px 0;border-bottom:1px solid var(--line)}
+.c small{font-size:12.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--teal)}
+.c h3{font-size:26px;margin:8px 0 10px}
+.c p{margin:0;color:var(--mute);font-size:16px}
+
+/* experience */
+.exp{background:var(--soft)}
+.roles{margin-top:50px;border-top:1px solid var(--navy)}
+.role{display:grid;grid-template-columns:15em minmax(0,1fr);gap:8px 44px;padding:30px 0;border-bottom:1px solid var(--line)}
+.role .when{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.role .org{color:var(--mute);font-size:15.5px;margin-top:4px}
+.role h3{font-size:25px;margin-bottom:8px}
+.role ul{margin:0;padding-left:1.1em}
+.role li{margin-bottom:6px}
+
+/* toolkit */
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:34px 40px;margin-top:50px}
+.kit h3{font-family:Lato,sans-serif;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--navy);padding-bottom:10px;border-bottom:3px double var(--navy);margin-bottom:14px}
+.kit p{margin:0;color:var(--mute);font-size:16px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px 60px;margin-top:70px;padding-top:40px;border-top:1px solid var(--line)}
+.edu h3{font-size:24px;margin-bottom:6px}
+.edu p{margin:0;color:var(--mute)}
+
+/* contact */
+.contact{color:#fff;background:linear-gradient(135deg,var(--navy) 0%,#123a5e 55%,var(--teal) 130%)}
+.contact h2{color:#fff}
+.contact .eyebrow{color:#cfe9ea}
+.contact .lead{color:#d6e5ee}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:30px;margin-top:46px}
+.ways div{border-top:1px solid var(--sand);padding-top:16px}
+.ways small{display:block;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#a9c4d6;margin-bottom:6px}
+.ways a,.ways b{font-family:"Playfair Display",serif;font-weight:500;font-size:22px;overflow-wrap:anywhere;text-decoration:none}
+.ways a:hover{box-shadow:0 1px 0 var(--sand)}
+.copy{display:block;margin-top:14px;min-height:44px;padding:0 20px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);font:700 12.5px Lato,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+footer{background:var(--navy);color:#a9c4d6;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media(max-width:880px){.story .grid,.role{grid-template-columns:minmax(0,1fr)}.c{padding-right:0}}
+@media(max-width:600px){nav a.opt{display:none}.figs div.f{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
+@media(prefers-reduced-motion:no-preference){.hero h1,.hero .sub,.hero p.intro{animation:rise .9s ease-out both}.hero .sub{animation-delay:.12s}.hero p.intro{animation-delay:.24s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Kate D. Mansueto</b><a href="#about" class="opt">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
 
-<header class="hero band" id="top"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Kate D. Mansueto</h1>
-      <p class="role">Senior Java Software Engineer</p>
-    </div>
-    <div>
-      <p class="lede">I build and modernize enterprise Java systems: Spring Boot backends, REST APIs, React and TypeScript frontends, data pipelines in Apache NiFi, and web and SaaS products that replace legacy desktop platforms. Based in Cebu, Philippines.</p>
-      <div class="cta"><a class="btn main" href="#contact">Get in touch</a><a class="btn" href="#experience">See experience</a></div>
-    </div>
-  </div>
-  <div class="facts">
-    <div><strong>15 yrs</strong><span>building software, since 2011</span></div>
-    <div><strong>160+</strong><span>countries of trade data processed</span></div>
-    <div><strong>20+</strong><span>people led as General Manager</span></div>
-    <div><strong>Java 21</strong><span>back to Java 7 in production</span></div>
-  </div>
-
-  <div class="tl" aria-label="Career timeline 2011 to 2026">
-    <h2>Career at a glance</h2>
-    <div id="lanes"></div>
-    <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
-  </div>
+<header><div class="wrap">
+  <a class="mark" href="#top">Kate D. Mansueto</a>
+  <nav aria-label="Sections"><a href="#story">My story</a><a href="#domains">Domains</a><a href="#clients" class="opt">Clients</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 </div></header>
 
-<section class="band" id="about"><div class="wrap two about">
-  <div><h2>About</h2>
-    <p>I'm a Java engineer with 15 years of hands-on development, from desktop ERP and billing systems to cloud SaaS and high-volume data processing. Most recently at PST.AG, I wrote custom Apache NiFi processors that ingest, validate and reclassify international trade data for more than 160 countries.</p>
-    <p>Before that I spent eleven years at Vade S-Solutions, growing from pioneer developer to Team Lead to General Manager. I led the move of our HRIS customers from a legacy product to a new cloud SaaS platform, while still writing code every week.</p>
+<div class="hero" id="top">
+  <svg class="topo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1">
+    <path d="M-50 520C150 450 260 560 430 500S720 360 900 410 1150 520 1260 470"/><path d="M-50 560C160 490 270 600 440 540S730 400 910 450 1160 560 1260 510"/><path d="M-50 600C170 530 280 640 450 580S740 440 920 490 1170 600 1260 550"/>
+    <path d="M-50 160C120 210 250 120 420 170S700 290 880 230 1120 120 1260 170"/><path d="M-50 120C130 170 260 80 430 130S710 250 890 190 1130 80 1260 130"/><path d="M-50 80C140 130 270 40 440 90S720 210 900 150 1140 40 1260 90"/>
+    <ellipse cx="930" cy="330" rx="120" ry="70"/><ellipse cx="930" cy="330" rx="180" ry="110"/><ellipse cx="930" cy="330" rx="240" ry="150"/>
+  </g></svg>
+  <div class="wrap">
+    <span class="eyebrow">Java Team Lead · Full Stack Engineer</span>
+    <h1>Building the systems businesses run on.</h1>
+    <p class="sub">Fifteen years of turning legacy software into platforms that last.</p>
+    <div class="rule"></div>
+    <p class="intro">I design, build and modernize enterprise applications with Java, Spring Boot and React, and I've led the teams that deliver them. Based in Cebu, Philippines.</p>
+    <div class="cta"><a class="btn" href="#story">Read my story</a><a class="btn" href="#contact">Get in touch</a></div>
   </div>
-  <div><h2>How I work</h2>
-    <p>I like owning a feature end to end: understanding the business need, designing the data model, writing tested code with JUnit and Mockito, and seeing it through code review and delivery. I've run Scrum ceremonies as a lead, set up Jenkins pipelines, and worked in Agile/Scrum teams with distributed international teams and Japanese clients, and I'm comfortable reviewing code and mentoring junior developers.</p>
-    <p>I'm looking for a senior Java backend role where I can bring both engineering depth and the delivery experience of having run a software company.</p>
+</div>
+
+<div class="figs" aria-label="At a glance"><div class="wrap">
+  <div class="f"><strong>15</strong><span>Years in software</span></div>
+  <div class="f"><strong>7</strong><span>Years leading teams</span></div>
+  <div class="f"><strong>20+</strong><span>People led as GM</span></div>
+  <div class="f"><strong>160+</strong><span>Countries of trade data</span></div>
+  <div class="f"><strong>10</strong><span>Companies migrated to SaaS</span></div>
+</div></div>
+
+<section class="story" id="story"><div class="wrap">
+  <span class="eyebrow">My story</span>
+  <h2>From first developer to general manager, and back to the code.</h2>
+  <div class="grid">
+    <div>
+      <p>I graduated in Information Technology in 2011 as a DOST scholar and started out writing software for client projects. A year later I became the first developer hired at a young Cebu software company. There was no development practice yet, so I helped build one, along with the products: ERP, billing, lending and HR systems written in Java.</p>
+      <p>The company grew, and so did my role. I led a team of more than ten developers, then spent nearly five years as General Manager of a 20+ person company. I ran sprints, met clients, and led the move of our HR customers from a legacy desktop product to a cloud SaaS platform. I kept writing code the whole time.</p>
+      <p>Since then I've gone deeper as an engineer: full stack work for Japanese clients in retail and healthcare, and data engineering for a German trade-data company, where I built pipelines that process customs and trade data for more than 160 countries.</p>
+      <blockquote>I like the whole journey of a system: understanding the business, designing it, building it, and leading the people who ship it.</blockquote>
+    </div>
+    <ol class="miles">
+      <li><b>2011</b><h3>Graduate and first role</h3><p>BS Information Technology, DOST scholar. Software developer on client projects.</p></li>
+      <li><b>2012</b><h3>First developer hired</h3><p>Set up a company's development practice and built its product line in Java.</p></li>
+      <li><b>2016</b><h3>Team Lead</h3><p>Led 10+ developers through planning, task breakdown and code review.</p></li>
+      <li><b>2018</b><h3>General Manager</h3><p>Ran operations and delivery for 20+ people while staying hands-on.</p></li>
+      <li><b>2023</b><h3>Engineering for Japanese clients</h3><p>Java Lead on healthcare work and full stack retail features.</p></li>
+      <li><b>2024</b><h3>Trade data engineering</h3><p>Data pipelines and Java services for a German trade-data company.</p></li>
+    </ol>
   </div>
 </div></section>
 
-<section class="band alt" id="skills"><div class="wrap">
-  <h2>Skills</h2>
-  <div class="sk" id="skillgrid"></div>
+<section class="domains" id="domains"><div class="wrap center">
+  <span class="eyebrow">Domains</span>
+  <h2>Industries I've built for.</h2>
+  <p class="lead">Different businesses, the same discipline: understand the rules of the domain, model the data carefully, and build software people can rely on every day.</p>
+  <div class="tiles">
+    <article class="tile"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#123a5e"/><g fill="#1d7f8c"><rect x="20" y="30" width="60" height="22"/><rect x="86" y="30" width="60" height="22" fill="#4fb7bd"/><rect x="152" y="30" width="60" height="22"/><rect x="218" y="30" width="60" height="22" fill="#c7a76a"/><rect x="20" y="58" width="60" height="22" fill="#4fb7bd"/><rect x="86" y="58" width="60" height="22"/><rect x="152" y="58" width="60" height="22" fill="#2b5b82"/><rect x="218" y="58" width="60" height="22"/><rect x="20" y="86" width="60" height="22"/><rect x="86" y="86" width="60" height="22" fill="#c7a76a"/><rect x="152" y="86" width="60" height="22" fill="#4fb7bd"/><rect x="218" y="86" width="60" height="22" fill="#2b5b82"/></g><path d="M0 150C80 130 160 170 320 140" stroke="#4fb7bd" fill="none"/><path d="M0 170C90 150 170 190 320 160" stroke="#4fb7bd" fill="none" opacity=".6"/></svg></div>
+      <h3>Trade &amp; customs data</h3><p>Pipelines that ingest, validate and normalize international trade and tariff data for 160+ countries.</p></article>
+    <article class="tile"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1d7f8c"/><rect x="110" y="20" width="100" height="170" fill="#f4f6f8"/><g stroke="#163457" stroke-width="3"><path d="M125 45h70M125 62h50M125 79h62M125 96h44M125 113h66"/></g><path d="M125 140h70" stroke="#c7a76a" stroke-width="5"/><path d="M110 190l10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8" fill="#1d7f8c"/></svg></div>
+      <h3>Retail &amp; point of sale</h3><p>Full stack features for an enterprise point-of-sale platform, from React screens to Spring Boot APIs.</p></article>
+    <article class="tile"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#0d2340"/><g stroke="#2b5b82"><path d="M0 50h320M0 100h320M0 150h320M80 0v200M160 0v200M240 0v200"/></g><path d="M0 110h90l14-40 18 80 16-60 12 20h170" stroke="#4fb7bd" stroke-width="3" fill="none"/><path d="M262 40v24M250 52h24" stroke="#c7a76a" stroke-width="4"/></svg></div>
+      <h3>Healthcare information systems</h3><p>Java Lead on maintenance and enhancement of a clinical information system for a Japanese client.</p></article>
+    <article class="tile"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#2b5b82"/><g fill="#4fb7bd"><circle cx="50" cy="60" r="12"/><circle cx="110" cy="60" r="12"/><circle cx="170" cy="60" r="12" fill="#c7a76a"/><circle cx="230" cy="60" r="12"/><circle cx="290" cy="60" r="12"/><circle cx="80" cy="120" r="12"/><circle cx="140" cy="120" r="12"/><circle cx="200" cy="120" r="12"/><circle cx="260" cy="120" r="12" fill="#f4f6f8"/></g><g fill="#163457"><rect x="38" y="76" width="24" height="16" rx="8"/><rect x="98" y="76" width="24" height="16" rx="8"/><rect x="158" y="76" width="24" height="16" rx="8"/><rect x="218" y="76" width="24" height="16" rx="8"/><rect x="278" y="76" width="24" height="16" rx="8"/><rect x="68" y="136" width="24" height="16" rx="8"/><rect x="128" y="136" width="24" height="16" rx="8"/><rect x="188" y="136" width="24" height="16" rx="8"/><rect x="248" y="136" width="24" height="16" rx="8"/></g></svg></div>
+      <h3>HR &amp; workforce SaaS</h3><p>A cloud HRIS that replaced a legacy product, with 10 customer companies migrated and no data lost.</p></article>
+    <article class="tile"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#f4f6f8"/><g stroke="#d8dee6"><path d="M0 40h320M0 70h320M0 100h320M0 130h320M0 160h320"/></g><path d="M100 0v200" stroke="#c7a76a"/><g fill="#163457"><rect x="130" y="128" width="22" height="32"/><rect x="166" y="104" width="22" height="56" fill="#1d7f8c"/><rect x="202" y="80" width="22" height="80"/><rect x="238" y="52" width="22" height="108" fill="#4fb7bd"/></g><g fill="#163457"><rect x="20" y="52" width="60" height="6"/><rect x="20" y="82" width="44" height="6"/><rect x="20" y="112" width="52" height="6"/><rect x="20" y="142" width="36" height="6"/></g></svg></div>
+      <h3>Accounting, billing &amp; lending</h3><p>ERP, billing and lending applications built from requirements through deployment and support.</p></article>
+    <article class="tile"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#163457"/><g fill="none" stroke="#4fb7bd"><circle cx="160" cy="100" r="30"/><circle cx="160" cy="100" r="55" opacity=".7"/><circle cx="160" cy="100" r="80" opacity=".45"/><circle cx="160" cy="100" r="105" opacity=".25"/></g><path d="M150 84v32l28-16z" fill="#c7a76a"/></svg></div>
+      <h3>Digital campaigns &amp; live media</h3><p>A multilingual campaign microsite for three markets, and live-stream OCR that turned broadcasts into real-time stats.</p></article>
+  </div>
 </div></section>
 
-<section class="band" id="experience"><div class="wrap">
-  <h2>Experience</h2>
-  <div id="jobs"></div>
-</div></section>
-
-<section class="band alt" id="projects"><div class="wrap">
-  <h2>Selected projects</h2>
-  <div class="pj" id="pj"></div>
-</div></section>
-
-<section class="band" id="education"><div class="wrap edu">
-  <div><h3>BS Information Technology</h3><p>Cebu Institute of Technology – University, 2011</p><p class="note">DOST Scholar</p></div>
-  <div><h3>AWS data engineering training</h3><p>Hands-on internal project training at Advanced World Solutions: AWS Glue jobs and crawlers over Amazon S3, Lambda for event-driven steps, Redshift and Athena for loading and querying.</p></div>
-</div></section>
-
-<section class="band contact" id="contact"><div class="wrap">
-  <h2>Let's talk</h2>
-  <p class="lede">Open to senior Java and backend engineering roles. Email is the fastest way to reach me; I'm on Philippine time (UTC+8).</p>
+<section class="clients" id="clients"><div class="wrap">
+  <span class="eyebrow">Clients</span>
+  <h2>Who I've delivered for.</h2>
+  <p class="lead">Names stay with the clients. Here is the kind of organization I've worked with and what I built for them.</p>
   <div class="cl">
-    <div><small>Email</small><b id="em">katedmansueto@gmail.com</b><br><button class="copy" id="cp" type="button">Copy email</button></div>
-    <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/kate-m-478537252" rel="noopener">linkedin.com/in/kate-m-478537252</a></div>
-    <div><small>Location</small><b>Cebu, Philippines</b></div>
+    <div class="c"><small>Germany · 2024 to 2026</small><h3>A German trade-data company</h3><p>Custom Apache NiFi processors and Java services that stream and validate trade and customs records, plus Jenkins pipelines for build and test.</p></div>
+    <div class="c"><small>Japan · 2024</small><h3>A Japanese retail group</h3><p>Full stack features for an enterprise point-of-sale platform: React + TypeScript screens, Spring Boot REST APIs, database changes and tests.</p></div>
+    <div class="c"><small>Japan · 2023 to 2024</small><h3>A Japanese healthcare IT client</h3><p>As Java Lead, fixed defects and refactored Java EE code to the client's strict standards, validated against test data, and coordinated merges with the client team.</p></div>
+    <div class="c"><small>Southeast Asia · 2021</small><h3>A global snack brand</h3><p>Spring Boot features for a multilingual voucher-redemption campaign site in Thailand, Indonesia and Vietnam.</p></div>
+    <div class="c"><small>Philippines · esports</small><h3>A Southeast Asian esports company</h3><p>A Python service that read live-stream frames with OCR to capture scores, teams and winners, served through Spring Boot APIs to the client's front end.</p></div>
+    <div class="c"><small>Philippines · ERP modernization</small><h3>A private business</h3><p>Modernizing a long-running Java Swing desktop ERP into a Spring Boot and React web application.</p></div>
   </div>
 </div></section>
-<footer><div class="wrap">Kate D. Mansueto · Senior Java Software Engineer</div></footer>
+
+<section class="exp" id="experience"><div class="wrap">
+  <span class="eyebrow">Experience</span>
+  <h2>Where I've worked.</h2>
+  <div class="roles">
+    <article class="role"><div><div class="when">Aug 2024 – Nov 2026</div><div class="org">PST.AG</div></div><div><h3>Software Engineer (Java)</h3><ul>
+      <li>Built Java backend services and REST APIs for an international trade data platform.</li>
+      <li>Built custom Apache NiFi processors (NAR bundles) with stream-based FlowFile processing that validates, enriches and routes bad records to error queues while keeping memory stable.</li>
+      <li>Set up and maintained Jenkins CI/CD pipelines, and maintained a legacy Java EE system on JBoss 5 with PostgreSQL.</li>
+      <li>Reviewed code and set Git branching standards in a distributed international team.</li></ul></div></article>
+    <article class="role"><div><div class="when">Feb 2023 – Aug 2024</div><div class="org">Advanced World Solutions Corp.</div></div><div><h3>Senior Associate R&amp;D Engineer</h3><ul>
+      <li>Full stack features for a retail point-of-sale platform (Feb to Jun 2024) with React + TypeScript and Spring Boot.</li>
+      <li>Java Lead on a Java EE healthcare information system: defect fixes, refactoring to client standards, validation against IBM DB2 test data, and merge coordination.</li>
+      <li>Reviewed code for and mentored junior developers; worked directly with Japanese client stakeholders.</li></ul></div></article>
+    <article class="role"><div><div class="when">Jan 2018 – Oct 2022</div><div class="org">Vade S-Solutions Company</div></div><div><h3>General Manager</h3><ul>
+      <li>Led operations and software delivery for a 20+ person team while staying hands-on in design and development.</li>
+      <li>Ran Scrum ceremonies and owned projects from requirements through deployment and client support.</li>
+      <li>Led a cloud HRIS built with Spring Boot, Vaadin and MySQL, and migrated 10 customer companies from the legacy product with no data loss.</li>
+      <li>Built a live-stream OCR stats service in Python, a campaign microsite, and an Android TV app in Kotlin.</li></ul></div></article>
+    <article class="role"><div><div class="when">Jan 2016 – Dec 2017</div><div class="org">Vade S-Solutions Company</div></div><div><h3>Team Lead</h3><ul>
+      <li>Led 10+ developers: priorities, task assignment and code reviews.</li>
+      <li>Turned client requirements into technical designs and led customization of accounting and logistics systems.</li></ul></div></article>
+    <article class="role"><div><div class="when">Feb 2012 – Dec 2015</div><div class="org">Vade S-Solutions Company</div></div><div><h3>Software Developer</h3><ul>
+      <li>First developer hired; helped establish the development practice and product line.</li>
+      <li>Built ERP, billing, lending and HRIS applications with Java SE, JPA, MySQL, Java Swing and JasperReports.</li></ul></div></article>
+    <article class="role"><div><div class="when">Jun 2011 – Oct 2011</div><div class="org">N-pax Cebu Corporation</div></div><div><h3>Software Developer</h3><ul>
+      <li>Developed applications for Manila-based client projects.</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="toolkit" id="toolkit"><div class="wrap">
+  <span class="eyebrow">Toolkit</span>
+  <h2>What I work with.</h2>
+  <div class="kit">
+    <div><h3>Languages</h3><p>Java 7, 8, 17 and 21 · TypeScript · JavaScript · Python · Kotlin · SQL</p></div>
+    <div><h3>Backend</h3><p>Spring Boot · Hibernate / JPA · Java EE · JBoss · REST API design · Swagger / OpenAPI</p></div>
+    <div><h3>Frontend</h3><p>React · HTML5 · CSS3 · Vaadin · Thymeleaf · Java Swing</p></div>
+    <div><h3>Data</h3><p>PostgreSQL · Oracle · MySQL · IBM DB2 · Apache NiFi · ETL · XML / XSD · CSV / JSON</p></div>
+    <div><h3>Delivery</h3><p>Jenkins pipelines · Docker · Git · Maven · Linux · JUnit · Mockito · Postman</p></div>
+    <div><h3>Leadership</h3><p>Scrum ceremonies · story breakdown · code review · system design · requirements analysis</p></div>
+  </div>
+  <div class="edu">
+    <div><span class="eyebrow">Education</span><h3>BS Information Technology</h3><p>Cebu Institute of Technology – University, 2011 · DOST Scholar</p></div>
+    <div><span class="eyebrow">Training</span><h3>AWS data engineering</h3><p>Hands-on project training building ETL jobs with AWS Glue, Lambda, S3, Redshift and Athena.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <span class="eyebrow">Contact</span>
+  <h2>Let's build something that lasts.</h2>
+  <p class="lead">Open to Java Team Lead and senior full stack roles. Email is the fastest way to reach me; I'm on Philippine time (UTC+8).</p>
+  <div class="ways">
+    <div><small>Email</small><b id="em">katedmansueto@gmail.com</b><button class="copy" id="cp" type="button">Copy email</button></div>
+    <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/kate-m-478537252" rel="noopener">linkedin.com/in/kate-m-478537252</a></div>
+    <div><small>Based in</small><b>Cebu, Philippines</b></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Kate D. Mansueto · Java Team Lead · Full Stack Engineer</span><a href="#top">Back to top</a></div></footer>
 
 <script>
-{
-const Y0=2011,Y1=2027,pct=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2);
-const lanes=[
- ["N-pax Cebu",[[2011.42,2011.83,"Dev",""]]],
- ["Vade S-Solutions",[[2012.08,2016,"Software Developer","t3"],[2016,2018,"Team Lead","t2"],[2018,2023.08,"General Manager",""]]],
- ["Advanced World Solutions",[[2023.08,2024.58,"Sr. Assoc. R&D","t2"]]],
- ["PST.AG",[[2024.58,2026.92,"Java Engineer","now"]]]
-];
-document.getElementById('lanes').innerHTML=lanes.map(([n,s])=>`<div class="lane"><span>${n}</span><div class="track">${s.map(([a,b,l,c],i)=>`<div class="seg ${c}" title="${l}" style="left:${pct(a)}%;width:${(pct(b)-pct(a)).toFixed(2)}%;animation-delay:${(a-Y0)*0.05}s">${b-a>1.2?l:''}</div>`).join('')}</div></div>`).join('');
-document.getElementById('ticks').innerHTML=[2011,2013,2015,2017,2019,2021,2023,2025,2027].map(y=>`<i style="left:${pct(y)}%">${y}</i>`).join('');
-
-const skills=[
- ["Languages",["Java 7 / 8 / 17 / 21","Kotlin","Python","TypeScript","JavaScript"]],
- ["Backend",["Spring Boot","Hibernate / JPA","REST APIs","Java EE","JBoss","Swagger"]],
- ["Data integration",["Apache NiFi","Custom NiFi processors","NAR bundles","FlowFile lifecycle","XML / XSD","CSV / JSON"]],
- ["Databases",["PostgreSQL","MySQL","IBM DB2","Oracle"]],
- ["Frontend & mobile",["React","TypeScript","Vaadin","Thymeleaf","HTML5","CSS3","Java Swing","Android TV (Kotlin)"]],
- ["Build, test & delivery",["Maven","JUnit","Mockito","Git","Jenkins pipelines","CI/CD","npm (build tooling)","Docker","Linux / Ubuntu","Postman","Agile / Scrum"]]
-];
-document.getElementById('skillgrid').innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
-
-const jobs=[
- {t:"Software Engineer (Java)",c:"PST.AG",d:"Aug 2024 – Nov 2026",g:[["",[
-  "Built and maintained Java backend applications and REST APIs.",
-  "Engineered custom Apache NiFi processors in Java, packaged as NAR bundles, to ingest, parse and normalize high-volume international trade data (CSV/JSON).",
-  "Designed stream-based FlowFile processing with AbstractProcessor and ProcessSession to validate schemas, enrich trade attributes and route malformed records to error queues without JVM memory spikes.",
-  "Worked on ingestion and reclassification of trade data across more than 160 countries.",
-  "Set up Jenkins pipelines to build and test the processor code.",
-  "Maintained and troubleshot the company's legacy Java EE system running on JBoss 5 with PostgreSQL.",
-  "Collaborated with a distributed international team on code reviews, Git standards and technical documentation."]]]},
- {t:"Senior Associate R&D Engineer",c:"Advanced World Solutions Corp.",d:"Feb 2023 – Jul 2024",g:[
-  ["Retail POS for Pan Pacific International Holdings",["Developed Spring Boot and REST API backend features and React + TypeScript frontend features for an enterprise retail point-of-sale platform, from implementation and database work through testing and delivery.","Took part in code reviews and worked with junior developers and Japanese client stakeholders."]],
-  ["IBM Medical CIS",["Java Lead for maintenance and enhancement of a healthcare information system.","Fixed defects and refactored Java EE code to the Japanese client's coding standards, validating changes against IBM DB2 test data.","Reviewed teammates' changes and coordinated merges with the Japanese client."]]]},
- {t:"General Manager",c:"Vade S-Solutions Company",d:"Jan 2018 – Jan 2023",g:[["",[
-  "Ran company operations and software delivery for a team of 20+ across Manila and Cebu, while staying hands-on in development and technical design.",
-  "Led the cloud HRIS SaaS platform and the migration of existing customers off the legacy product.",
-  "Owned projects from requirements through implementation and client delivery."]]]},
- {t:"Team Lead",c:"Vade S-Solutions Company",d:"Jan 2016 – Dec 2017",g:[["",[
-  "Led the development team: task assignment, priorities and code reviews.",
-  "Ran the team's Scrum ceremonies: sprint planning, daily stand-ups and retrospectives.",
-  "Turned client requirements into software, leading customization of logistics and accounting systems."]]]},
- {t:"Software Developer",c:"Vade S-Solutions Company",d:"Feb 2012 – Dec 2015",g:[["",[
-  "Pioneer developer who helped set up the company's development practice and product line.",
-  "Designed and built ERP, HRIS, billing and lending applications in Java SE, JPA, MySQL and JasperReports, including Java Swing desktop apps.",
-  "Built a Python OCR service that read Mobile Legends YouTube live-stream frames and stored scores, teams, players and winners in MySQL, served through Spring Boot APIs.",
-  "Built an Android TV app in Kotlin.",
-  "Promoted to Team Lead for technical ownership and delivery."]]]},
- {t:"Full-Stack Developer (Freelance)",c:"Independent clients",d:"Freelance · 1.5 years",g:[["",[
-  "Migrated a Java Swing desktop ERP to a web application with a Spring Boot backend and a React frontend."]]]},
- {t:"Software Developer",c:"N-pax Cebu Corporation",d:"Jun 2011 – Oct 2011",g:[["",["Started my career building software for projects assigned by Manila clients."]]]}
-];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div><div class="when">${j.d}</div><div class="where">${j.c}</div></div><div><h3>${j.t}</h3>${j.g.map(([h,l])=>`${h?`<h4>${h}</h4>`:''}<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div></article>`).join('');
-
-const pj=[
- ["Trade data pipeline processors","PST.AG · 2024–2026","Custom Apache NiFi processors that stream, validate and enrich international trade records from 160+ countries, sending bad records to error queues instead of failing the flow.",["Java","Apache NiFi","NAR","CSV / JSON"]],
- ["HRIS SaaS platform","Vade S-Solutions · Legacy modernization","Cloud HR platform that replaced the company's legacy HRIS. Centralized personnel records and HR workflows, and synced schedules, leave and HR events with Google Calendar.",["Java","Spring Boot","Vaadin","MySQL","Google Calendar API"]],
- ["Retail point-of-sale backend","Pan Pacific International Holdings","Backend and frontend features for an enterprise retail POS platform, built with a team working alongside Japanese client stakeholders.",["Spring Boot","REST","React","TypeScript","SQL"]],
- ["Healthcare information system","IBM Medical CIS","Java Lead on maintenance and enhancements: defect fixes and refactoring to the client's coding standards, validated against IBM DB2 test data, plus code review and merge coordination.",["Java EE","IBM DB2"]],
- ["OREO regional campaign microsite","Mondelēz International · 2021","Full-stack work on a multilingual microsite for localized voucher redemption in Thailand, Indonesia and Vietnam.",["Java","Spring Boot","Multilingual CMS"]],
- ["Esports live-stats OCR","Vade S-Solutions","Python OCR service that read Mobile Legends YouTube live-stream frames and turned them into scores, teams, players and winners in MySQL, with Spring Boot APIs behind the client's frontend. Also built the team registration platform for the SEA Icon Series Philippines.",["Python OCR","Spring Boot","MySQL","Thymeleaf"]],
- ["Desktop ERP to web migration","Freelance","Moved a Java Swing desktop ERP to the web, rebuilding it as a Spring Boot backend with a React frontend.",["Java","Spring Boot","React","Java Swing"]],
- ["Android TV app","Vade S-Solutions","An Android TV application built in Kotlin.",["Kotlin","Android TV"]]
-];
-document.getElementById('pj').innerHTML=pj.map(([h,c,p,t])=>`<article class="card"><h3>${h}</h3><div class="ctx">${c}</div><p>${p}</p><div class="chips">${t.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
-
-const cp=document.getElementById('cp');
-cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('em').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select and copy above'}setTimeout(()=>cp.textContent='Copy email',2200)});
-}
+{const cp=document.getElementById('cp');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('em').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select and copy above'}setTimeout(()=>cp.textContent='Copy email',2200)})}
 </script>
 </body>
 </html>
