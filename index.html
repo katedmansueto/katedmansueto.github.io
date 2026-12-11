@@ -106,7 +106,7 @@ footer{background:var(--ink);color:var(--bg);font-size:14px;opacity:.95;padding:
       <p class="role">Senior Java Software Engineer</p>
     </div>
     <div>
-      <p class="lede">I build and modernize enterprise Java systems: Spring Boot backends, REST APIs, data pipelines in Apache NiFi, and SaaS products that replace legacy platforms. Based in Cebu, Philippines.</p>
+      <p class="lede">I build and modernize enterprise Java systems: Spring Boot backends, REST APIs, React and TypeScript frontends, data pipelines in Apache NiFi, and web and SaaS products that replace legacy desktop platforms. Based in Cebu, Philippines.</p>
       <div class="cta"><a class="btn main" href="#contact">Get in touch</a><a class="btn" href="#experience">See experience</a></div>
     </div>
   </div>
@@ -130,7 +130,7 @@ footer{background:var(--ink);color:var(--bg);font-size:14px;opacity:.95;padding:
     <p>Before that I spent eleven years at Vade S-Solutions, growing from pioneer developer to Team Lead to General Manager. I led the move of our HRIS customers from a legacy product to a new cloud SaaS platform, while still writing code every week.</p>
   </div>
   <div><h2>How I work</h2>
-    <p>I like owning a feature end to end: understanding the business need, designing the data model, writing tested code with JUnit and Mockito, and seeing it through code review and delivery. I've worked in Agile/Scrum teams with distributed international teams and Japanese clients, and I'm comfortable reviewing code and mentoring junior developers.</p>
+    <p>I like owning a feature end to end: understanding the business need, designing the data model, writing tested code with JUnit and Mockito, and seeing it through code review and delivery. I've run Scrum ceremonies as a lead, set up Jenkins pipelines, and worked in Agile/Scrum teams with distributed international teams and Japanese clients, and I'm comfortable reviewing code and mentoring junior developers.</p>
     <p>I'm looking for a senior Java backend role where I can bring both engineering depth and the delivery experience of having run a software company.</p>
   </div>
 </div></section>
@@ -179,12 +179,12 @@ document.getElementById('lanes').innerHTML=lanes.map(([n,s])=>`<div class="lane"
 document.getElementById('ticks').innerHTML=[2011,2013,2015,2017,2019,2021,2023,2025,2027].map(y=>`<i style="left:${pct(y)}%">${y}</i>`).join('');
 
 const skills=[
- ["Languages",["Java 7 / 8 / 17 / 21","Python","JavaScript","TypeScript"]],
+ ["Languages",["Java 7 / 8 / 17 / 21","Kotlin","Python","TypeScript","JavaScript"]],
  ["Backend",["Spring Boot","Hibernate / JPA","REST APIs","Java EE","Swagger"]],
  ["Data integration",["Apache NiFi","Custom NiFi processors","NAR bundles","FlowFile lifecycle","XML / XSD","CSV / JSON"]],
  ["Databases",["PostgreSQL","MySQL","IBM DB2","Oracle"]],
- ["Frontend",["Vaadin","React","Thymeleaf","HTML5","CSS3","Java Swing"]],
- ["Build, test & delivery",["Maven","JUnit","Mockito","Git","Jenkins","CI/CD","Docker","Linux / Ubuntu","Postman","Agile / Scrum"]]
+ ["Frontend & mobile",["React","TypeScript","Vaadin","Thymeleaf","HTML5","CSS3","Java Swing","Android TV (Kotlin)"]],
+ ["Build, test & delivery",["Maven","JUnit","Mockito","Git","Jenkins pipelines","CI/CD","npm (build tooling)","Docker","Linux / Ubuntu","Postman","Agile / Scrum"]]
 ];
 document.getElementById('skillgrid').innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
@@ -194,21 +194,27 @@ const jobs=[
   "Engineered custom Apache NiFi processors in Java, packaged as NAR bundles, to ingest, parse and normalize high-volume international trade data (CSV/JSON).",
   "Designed stream-based FlowFile processing with AbstractProcessor and ProcessSession to validate schemas, enrich trade attributes and route malformed records to error queues without JVM memory spikes.",
   "Worked on ingestion and reclassification of trade data across more than 160 countries.",
+  "Set up Jenkins pipelines to build and test the processor code.",
   "Collaborated with a distributed international team on code reviews, Git standards and technical documentation."]]]},
  {t:"Senior Associate R&D Engineer",c:"Advanced World Solutions Corp.",d:"Feb 2023 – Jul 2024",g:[
-  ["Retail POS for Pan Pacific International Holdings",["Developed Spring Boot and REST API backend features for an enterprise retail point-of-sale platform, from implementation and database work through testing and delivery.","Took part in code reviews and worked with junior developers and Japanese client stakeholders."]],
-  ["IBM Medical CIS",["Java Lead for maintenance and enhancement of a healthcare information system.","Investigated defects and shipped fixes in Java EE and IBM DB2; reviewed teammates' changes and coordinated merges with Japanese clients."]]]},
+  ["Retail POS for Pan Pacific International Holdings",["Developed Spring Boot and REST API backend features and React + TypeScript frontend features for an enterprise retail point-of-sale platform, from implementation and database work through testing and delivery.","Took part in code reviews and worked with junior developers and Japanese client stakeholders."]],
+  ["IBM Medical CIS",["Java Lead for maintenance and enhancement of a healthcare information system.","Fixed defects and refactored Java EE code to the Japanese client's coding standards, validating changes against IBM DB2 test data.","Reviewed teammates' changes and coordinated merges with the Japanese client."]]]},
  {t:"General Manager",c:"Vade S-Solutions Company",d:"Jan 2018 – Jan 2023",g:[["",[
   "Ran company operations and software delivery for a team of 20+ across Manila and Cebu, while staying hands-on in development and technical design.",
   "Led the cloud HRIS SaaS platform and the migration of existing customers off the legacy product.",
   "Owned projects from requirements through implementation and client delivery."]]]},
  {t:"Team Lead",c:"Vade S-Solutions Company",d:"Jan 2016 – Dec 2017",g:[["",[
   "Led the development team: task assignment, priorities and code reviews.",
+  "Ran the team's Scrum ceremonies: sprint planning, daily stand-ups and retrospectives.",
   "Turned client requirements into software, leading customization of logistics and accounting systems."]]]},
  {t:"Software Developer",c:"Vade S-Solutions Company",d:"Feb 2012 – Dec 2015",g:[["",[
   "Pioneer developer who helped set up the company's development practice and product line.",
   "Designed and built ERP, HRIS, billing and lending applications in Java SE, JPA, MySQL and JasperReports, including Java Swing desktop apps.",
+  "Built a Python OCR service that read Mobile Legends YouTube live-stream frames and stored scores, teams, players and winners in MySQL, served through Spring Boot APIs.",
+  "Built an Android TV app in Kotlin.",
   "Promoted to Team Lead for technical ownership and delivery."]]]},
+ {t:"Full-Stack Developer (Freelance)",c:"Independent clients",d:"Freelance · 1.5 years",g:[["",[
+  "Migrated a Java Swing desktop ERP to a web application with a Spring Boot backend and a React frontend."]]]},
  {t:"Software Developer",c:"N-pax Cebu Corporation",d:"Jun 2011 – Oct 2011",g:[["",["Started my career building software for projects assigned by Manila clients."]]]}
 ];
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div><div class="when">${j.d}</div><div class="where">${j.c}</div></div><div><h3>${j.t}</h3>${j.g.map(([h,l])=>`${h?`<h4>${h}</h4>`:''}<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div></article>`).join('');
@@ -216,10 +222,12 @@ document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div
 const pj=[
  ["Trade data pipeline processors","PST.AG · 2024–2026","Custom Apache NiFi processors that stream, validate and enrich international trade records from 160+ countries, sending bad records to error queues instead of failing the flow.",["Java","Apache NiFi","NAR","CSV / JSON"]],
  ["HRIS SaaS platform","Vade S-Solutions · Legacy modernization","Cloud HR platform that replaced the company's legacy HRIS. Centralized personnel records and HR workflows, and synced schedules, leave and HR events with Google Calendar.",["Java","Spring Boot","Vaadin","MySQL","Google Calendar API"]],
- ["Retail point-of-sale backend","Pan Pacific International Holdings","Backend features for an enterprise retail POS platform, built with a team working alongside Japanese client stakeholders.",["Spring Boot","REST","SQL"]],
- ["Healthcare information system","IBM Medical CIS","Java Lead on maintenance and enhancements: defect investigation, fixes and code review for a healthcare information system.",["Java EE","IBM DB2"]],
+ ["Retail point-of-sale backend","Pan Pacific International Holdings","Backend and frontend features for an enterprise retail POS platform, built with a team working alongside Japanese client stakeholders.",["Spring Boot","REST","React","TypeScript","SQL"]],
+ ["Healthcare information system","IBM Medical CIS","Java Lead on maintenance and enhancements: defect fixes and refactoring to the client's coding standards, validated against IBM DB2 test data, plus code review and merge coordination.",["Java EE","IBM DB2"]],
  ["OREO regional campaign microsite","Mondelēz International · 2021","Full-stack work on a multilingual microsite for localized voucher redemption in Thailand, Indonesia and Vietnam.",["Java","Spring Boot","Multilingual CMS"]],
- ["Esports web platforms","Vade S-Solutions","Team registration platform for the SEA Icon Series Philippines, plus CMS and backend APIs for a mobile esports statistics site that captured stats with Tesseract OCR.",["Spring Boot","Thymeleaf","MySQL","Python OCR"]]
+ ["Esports live-stats OCR","Vade S-Solutions","Python OCR service that read Mobile Legends YouTube live-stream frames and turned them into scores, teams, players and winners in MySQL, with Spring Boot APIs behind the client's frontend. Also built the team registration platform for the SEA Icon Series Philippines.",["Python OCR","Spring Boot","MySQL","Thymeleaf"]],
+ ["Desktop ERP to web migration","Freelance","Moved a Java Swing desktop ERP to the web, rebuilding it as a Spring Boot backend with a React frontend.",["Java","Spring Boot","React","Java Swing"]],
+ ["Android TV app","Vade S-Solutions","An Android TV application built in Kotlin.",["Kotlin","Android TV"]]
 ];
 document.getElementById('pj').innerHTML=pj.map(([h,c,p,t])=>`<article class="card"><h3>${h}</h3><div class="ctx">${c}</div><p>${p}</p><div class="chips">${t.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 
